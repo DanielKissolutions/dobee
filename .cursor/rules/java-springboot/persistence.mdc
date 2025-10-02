@@ -1,0 +1,19 @@
+---
+globs: **/*.java
+---
+- Explicit transactions at application service layer (`@Transactional`)
+- Read-only transactions for queries; narrow scope; avoid long-running TXs
+- Optimistic locking: add `@Version` column; handle `OptimisticLockingFailureException`
+- Prefer upserts with version checks; retry with backoff when safe
+- Detect N+1: enable Hibernate stats/logging; use fetch joins/entity graphs
+- Page large reads; avoid unbounded collections in aggregates
+- Write-through patterns; avoid dual writes; use outbox for events
+- Migrations with Flyway; versioned, repeatable scripts; no hotfix SQL
+- Immutable migrations; never edit applied scripts; use new version
+- Backward-compatible schema changes (expand-contract pattern)
+- Non-null defaults; constrain with FK/unique indexes; audit columns
+- Use explicit column types/lengths; store timestamps in UTC
+- Parameterized queries only; no string concatenation
+- Connection pool sizing and timeouts configured per environment
+- Monitor slow queries; add indexes based on evidence
+ - Environments: use in-memory DB for `test` profile; prefer local DB via Docker Compose for `dev` profile

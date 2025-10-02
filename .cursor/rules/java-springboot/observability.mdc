@@ -1,0 +1,14 @@
+---
+globs: **/*.java
+---
+- Structured JSON logging; consistent fields (ts, level, msg, service, traceId, spanId)
+- Propagate/require correlation ID (e.g., `X-Correlation-ID`); include in all logs
+- Metrics via Micrometer: RED (Requests, Errors, Duration) for APIs; USE for deps
+- Standardize metric names/tags; low cardinality; document SLIs/SLOs
+- Tracing with OpenTelemetry: instrument HTTP, DB, messaging; sample sensibly
+- Propagate context across threads/executors; link logs with trace/span IDs
+- Minimize PII in logs; hash or drop sensitive fields; never log secrets/tokens
+- Error logs: one line + stacktrace field; no multi-line noise
+- Emit health/readiness, JVM, and resource metrics; alert on SLO breaches
+- Correlate retries, timeouts, breaker states in logs/metrics
+- Export to central backend (e.g., OTLP); consistent environment/service labels

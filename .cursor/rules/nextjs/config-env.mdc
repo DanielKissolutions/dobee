@@ -1,0 +1,9 @@
+---
+globs: app/**/*,lib/**/*
+description: Configuration and environment variables
+---
+- Validate process.env at boot with zod; separate build-time vs runtime config.
+- Never expose secrets to client; use server-only modules and exports conditions.
+- Centralize config access in lib/config; typed getters with defaults.
+- Feature flags via typed interface; disable-by-default posture.
+- Use platform KMS/secret manager; rotate keys regularly.

@@ -1,0 +1,18 @@
+---
+globs: **/*.java
+---
+- OpenAPI-first: design/spec before implementation; keep spec as single source of truth
+- Use consistent REST semantics: nouns, plural resources, proper status codes
+- Idempotency for PUT/DELETE; use idempotency keys for retried POSTs
+- Pagination: cursor or page+size; include total/next links; stable sort
+- Versioning: URI `/v{n}` or header; support N and N-1; deprecate with headers
+- Validation at boundaries (`@Valid`); return clear problem details payloads
+- Error model consistent across endpoints; no stacktraces to clients
+- Conditional requests with ETags/If-Match; 412 on conflicts
+- Partial updates via PATCH with JSON Merge/Patch semantics
+- Consistent field naming (lowerCamelCase) and ISO-8601 timestamps (UTC)
+- Security in spec (scopes/roles); require auth on all non-public endpoints
+- Rate limits documented; return `Retry-After` where relevant
+- Contract tests (consumer-driven) gate changes; backward compatible by default
+- Generate clients/servers from spec where feasible; avoid drift
+- Observability: correlation ID header passthrough; structured logs per request

@@ -1,0 +1,9 @@
+---
+globs: app/**/*,lib/**/*
+description: Data fetching and caching rules
+---
+- Default to RSC fetch with explicit cache: no-store, force-cache, or revalidate.
+- Tag fetches and revalidate via revalidateTag/revalidatePath precisely.
+- Centralize fetch wrapper: retries, timeouts, auth, telemetry.
+- Avoid client fetch in RSC; pass data as props.
+- Use Edge runtime for latency-sensitive, compute-light routes.

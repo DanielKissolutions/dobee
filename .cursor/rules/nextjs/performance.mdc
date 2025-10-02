@@ -1,0 +1,9 @@
+---
+globs: app/**/*,components/**/*
+description: Performance best practices
+---
+- Prefer RSC and streaming; avoid client hydration when unnecessary.
+- Use next/dynamic for heavy client code; lazy-load rarely used UI.
+- Optimize with next/image, next/font; self-host fonts; preconnect critical origins.
+- Analyze bundles with @next/bundle-analyzer; watch client boundary leaks.
+- Edge runtime for latency-sensitive routes; cache wisely with revalidate.

@@ -1,0 +1,9 @@
+---
+globs: components/**/*,app/**/*
+description: Client state with Zustand
+---
+- Use Zustand only for ephemeral UI/client state; avoid duplicating server state.
+- Create typed stores per feature; no global megastore; persist sparingly.
+- Derive selectors to prevent re-renders; avoid nesting objects in state.
+- Hydration-safe usage in client components; initialize from server props if needed.
+- Keep mutations pure; side effects in dedicated services/hooks.

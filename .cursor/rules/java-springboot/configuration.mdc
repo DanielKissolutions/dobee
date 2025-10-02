@@ -1,0 +1,13 @@
+---
+globs: **/*.java
+---
+- Externalize config: env vars, config server, or profiles; no secrets in code
+- Immutable defaults in `application.yml`; override per environment
+- Use Spring profiles (`dev`, `test`, `staging`, `prod`) and `@Profile`
+- Feature flags for risky changes; default off; guard at boundaries
+- Validate config on startup; fail fast on missing/invalid settings
+- Strongly-typed config with `@ConfigurationProperties` + validation
+- Reload strategy defined (e.g., refresh scope) or explicit restart
+- Secrets from vault/secret manager; rotate; short-lived tokens
+- Do not log secrets; mask sensitive properties in logs/actuators
+- Document config keys/contracts; keep backward compatibility where needed

@@ -1,0 +1,9 @@
+---
+globs: app/**/*,lib/**/*
+description: Compliance and data handling
+---
+- Data minimization; avoid collecting PII unless essential; encryption at rest.
+- Regional data residency controls; segregate by tenant/region where required.
+- Implement deletion/export flows; consent and privacy notices.
+- Audit logs for sensitive actions; immutable retention; restricted access.
+- Cookie consent and Do Not Track preferences respected.

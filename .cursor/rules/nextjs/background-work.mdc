@@ -1,0 +1,9 @@
+---
+globs: app/**/*,lib/**/*
+description: Background work and async jobs
+---
+- Offload long-running tasks to queues/workers; never block route handlers.
+- Idempotent job handlers; dedupe by key; retries with backoff and DLQ.
+- Persist progress and outcomes; expose health endpoints/dashboards.
+- Use serverless cron or scheduler for periodic tasks; small time slices at Edge.
+- Propagate correlation IDs from request to jobs for traceability.

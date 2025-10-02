@@ -1,0 +1,9 @@
+---
+globs: app/**/*
+description: SEO in Next.js
+---
+- Use generateMetadata per route; set canonical, robots, sitemaps.
+- Prefer static/ISR for SEO pages; avoid client-only rendering.
+- Add Open Graph/Twitter cards; structured data via JSON-LD.
+- Localize metadata for i18n routes; hreflang where applicable.
+- Ensure fast LCP with image optimization and font loading strategy.

@@ -1,0 +1,18 @@
+---
+globs: **/*.java
+description: Annotation-based authorization guidelines
+---
+Based on [KIS Annotation Auth Boilerplate.pdf](mdc:.cursor/rules/java-springboot/documents/KIS Annotation Auth Boilerplate.pdf).
+
+- Prefer method-level `@PreAuthorize` with SpEL
+- Define roles/authorities as constants; use `hasRole`/`hasAuthority`
+- Use domain checks: `@PreAuthorize("@auth.canView(#id)")`
+- Avoid controller-only checks; enforce in service layer
+- Combine role checks with ownership (actor vs resource)
+- Favor whitelist rules; deny-by-default
+- Validate inputs before authorization expressions execute
+- For reads, filter by permission in repositories/services
+- Return 403 on failed auth; do not leak existence
+- Use `@PostAuthorize` for read-after-check scenarios
+- Test with `@WithMockUser` and custom evaluator beans
+- Centralize SpEL helpers in an `AuthFacade` component

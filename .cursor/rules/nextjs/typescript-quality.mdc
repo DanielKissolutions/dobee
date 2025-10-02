@@ -1,0 +1,9 @@
+---
+globs: *.ts,*.tsx
+description: TypeScript and quality standards
+---
+- Enable strict TS; explicit return types on exported APIs.
+- Enforce ESLint (next/core-web-vitals, security, jsx-a11y) and Prettier.
+- Validate runtime inputs with zod/valibot, including process.env.
+- Disallow any and unsafe casts; prefer discriminated unions.
+- CI: typecheck, lint, test, build, bundle-analyze on PRs.

@@ -1,0 +1,15 @@
+---
+globs: **/*.java
+---
+- Size thread pools per workload: CPU-bound ~= cores, IO-bound larger (measured)
+- Set timeouts and queue limits; reject/abort on saturation, not silent blocking
+- Prefer non-blocking IO (WebClient, R2DBC) where it simplifies concurrency
+- Use virtual threads (Loom) when appropriate; still apply timeouts/backpressure
+- Avoid shared mutable state; favor immutable DTOs and pure functions
+- Use GC-friendly data structures; avoid excessive object churn/boxing
+- Reuse expensive objects (e.g., mappers) safely; avoid generic object pooling
+- Pre-size collections when size known; prefer arrays over lists in hot paths
+- Cache hot lookups with clear TTL; measure hit ratio; avoid cache stampede
+- Minimize allocations in logging; use parameterized logs
+- Measure before/after: JFR, async-profiler; focus on top hotspots
+- Keep critical paths small; eliminate unnecessary abstraction and reflection

@@ -1,0 +1,10 @@
+---
+globs: app/**/*,lib/**/*,components/**/*
+description: Next.js architecture guidance
+---
+- Prefer App Router with Server Components; add "use client" only when needed.
+- Segment by domain: app/(marketing), app/(app), app/(admin); colocate features.
+- Keep business logic in lib/ or packages/core; UI stays dumb.
+- Use route handlers and server actions for mutations; no client-only writes.
+- Hexagonal boundaries: UI → application services → domain → adapters.
+- Background work via queues/jobs; do not block route handlers.

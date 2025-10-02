@@ -1,0 +1,10 @@
+---
+globs: app/**/*,components/**/*,*.tsx
+description: Next.js TanStack Query usage
+---
+- Use TanStack Query only in client components; prefer RSC for server data.
+- Provide a shared QueryClient in providers; set sane defaults (staleTime, retry).
+- Co-locate query/mutation hooks with features; export typed key factories.
+- SSR: dehydrate on server, Hydrate in client; avoid duplicate fetches.
+- Normalize errors; instrument queries (logger, timings) in a fetch wrapper.
+- Invalidate precisely via query keys and align with Next revalidateTag.

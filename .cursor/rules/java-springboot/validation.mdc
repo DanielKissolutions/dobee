@@ -1,0 +1,17 @@
+---
+globs: **/*.java
+---
+- Validate at boundaries: controller DTOs annotated with `@Valid`
+- Use `jakarta.validation` constraints on DTOs; keep domain pure
+- Prefer DTOs for I/O; map to domain after validation
+- Define custom constraints with `ConstraintValidator`
+- Use validation groups for create/update differences
+- Localize messages via `messages.properties`; avoid hard-coded strings
+- Sanitize inputs (trimming, normalization) before validation when needed
+- `@ControllerAdvice` handles validation errors centrally
+- Handle `MethodArgumentNotValidException` and `ConstraintViolationException`
+- Return RFC 7807 Problem Details with field/path errors
+- Status: 400 for request/format issues; 422 for semantic violations
+- Include machine-readable error codes; user-safe messages
+- Log at DEBUG for validation details; avoid PII in logs
+- Keep exception payloads stable (contract); document in OpenAPI

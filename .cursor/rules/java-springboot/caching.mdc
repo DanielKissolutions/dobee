@@ -1,0 +1,14 @@
+---
+globs: **/*.java
+---
+- Use `@Cacheable`/`@CachePut`/`@CacheEvict` with explicit cache names
+- Configure TTL, max size, and eviction in `CacheManager`; avoid unbounded caches
+- Cache keys: stable, deterministic; include tenant/user/locale when relevant
+- Avoid caching mutable aggregates; cache read models/DTOs instead
+- Invalidation: evict on writes or publish domain events to refresh
+- Prefer narrowly scoped caches; avoid global cross-domain caches
+- Do not cache secrets/credentials/PII; if unavoidable, encrypt + short TTL
+- Negative caching (misses) with short TTL only
+- Prevent stampede: `sync = true` (where supported) and jittered TTLs
+- Measure hit ratio/latency/evictions; expose metrics via Micrometer
+- Distributed caches (e.g., Redis): set TTL on write; namespaced keys; avoid large values

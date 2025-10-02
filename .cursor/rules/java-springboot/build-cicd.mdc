@@ -1,0 +1,11 @@
+---
+globs: **/*.java
+---
+- Reproducible builds; lock dependencies; pin toolchain versions
+- Generate SBOM; sign artifacts; verify supply chain (Sigstore)
+- Run SAST/DAST; dependency and container scans; fail on criticals
+- License compliance checks; allowlist; third-party notices
+- Zero-downtime or blue/green deploys; canary + automated rollback
+- CI caches deps; explicit build cache keys; cache bust on lock change
+- Promote artifacts between stages; immutable images; GitOps preferred
+- Require code review and status checks; protect main/release branches

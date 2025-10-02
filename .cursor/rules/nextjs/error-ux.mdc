@@ -1,0 +1,9 @@
+---
+globs: app/**/*,components/**/*
+description: Error handling and UX
+---
+- Provide error.tsx and not-found.tsx per segment; user-safe messages only.
+- Normalize errors; log details server-side; map to friendly UI states.
+- Use skeletons/placeholders with streaming; optimistic UI where safe.
+- For forms, show field-level errors from zod schemas; persist input on failure.
+- Emit problem+json for APIs; link to support or retry guidance.

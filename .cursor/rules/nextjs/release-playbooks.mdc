@@ -1,0 +1,9 @@
+---
+globs: app/**/*,lib/**/*
+description: Release safety and operational playbooks
+---
+- Progressive delivery via feature flags; include kill switches for risky features.
+- Canary/blue-green deploys; auto-rollback on health regression.
+- Document runbooks for critical routes/jobs; include dashboards and alerts.
+- Synthetic monitoring of key user journeys; chaos drills on non-prod.
+- Post-incident reviews with action items tracked to completion.

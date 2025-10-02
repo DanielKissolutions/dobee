@@ -1,0 +1,10 @@
+---
+globs: **/*.java
+---
+- Encrypt in transit (TLS) and at rest; strong ciphers; rotate keys
+- Field-level encryption for highly sensitive data; minimize exposure in memory
+- Data minimization; collect only what’s needed; define retention windows
+- Implement purging/anonymization; right-to-erasure support where applicable
+- Access controls and auditing; least privilege to data stores
+- Secrets in vault; short-lived credentials; avoid plaintext anywhere
+- Tokenize where possible; never log sensitive values

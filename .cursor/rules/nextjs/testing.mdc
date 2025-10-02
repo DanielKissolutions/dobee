@@ -1,0 +1,9 @@
+---
+globs: *.ts,*.tsx,app/**/*
+description: Testing strategy for Next.js
+---
+- Unit test with Vitest/Jest + RTL; mock network at boundaries.
+- Contract test APIs with schema validation; fixtures for realistic data.
+- E2E with Playwright; cover auth, RBAC, error boundaries, i18n, caching.
+- Add Axe accessibility checks; run on CI with preview deployments.
+- Measure coverage trends; focus on critical paths, not 100%.

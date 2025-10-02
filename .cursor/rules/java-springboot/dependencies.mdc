@@ -1,0 +1,10 @@
+---
+globs: **/*.java
+---
+- Keep dependencies minimal and vetted; prefer JDK/first-party
+- Pin versions; avoid dynamic ranges; renovate dependabot automation
+- Avoid heavy reflection/proxy libs unless justified
+- Regular CVE audits; patch promptly; track remediation SLAs
+- Shade/relocate carefully; watch for classpath conflicts
+- Remove unused libs; monitor transitive bloat
+- Prefer modular, well-maintained libraries with clear licenses

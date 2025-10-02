@@ -1,0 +1,9 @@
+---
+globs: **/*.java
+---
+- Maintain ADRs for significant decisions; link from README
+- Provide runbooks and on-call playbooks; include dashboards and alerts
+- Define SLIs/SLOs; document error budgets and policies
+- Keep onboarding guides up to date; minimize time-to-first-commit
+- Clear `README` and `CONTRIBUTING`; include local dev, test, deploy steps
+- Auto-generate API docs from OpenAPI; publish links

@@ -1,0 +1,9 @@
+---
+globs: app/**/*,components/**/*
+description: Internationalization (i18n) in Next.js
+---
+- Use Next i18n routing or next-intl; translate metadata and URLs where needed.
+- Server-render localized content; avoid shipping large locale bundles to client.
+- Format dates/numbers on server; handle RTL via dir attribute and CSS.
+- Externalize copy to dictionaries; default to English fallback.
+- Test language negotiation and not-found pages per locale.

@@ -1,0 +1,17 @@
+---
+globs: **/*.java
+---
+- Use Hexagonal/Clean Architecture: domain, application, infrastructure
+- Inbound adapters (REST, messaging) call application services only
+- Outbound ports are interfaces; adapters implement them (dependency inversion)
+- Domain is persistence-agnostic; no JPA annotations in domain models
+- Transactions at application service boundaries; keep domain pure
+- Validate at edges (DTOs); map to domain; return DTOs outward
+- Central exception mapping; consistent problem-details responses
+- Idempotency for commands (keys) and retriable operations
+- Package by feature/bounded context, not by layer
+- Keep methods small; single responsibility; avoid God services
+- Prefer constructor injection; no field injection; components stateless
+- Publish domain events; use outbox for reliability
+- Externalize configuration; use feature flags for risky changes
+- Observability: structured logs, metrics, tracing at boundaries

@@ -1,0 +1,9 @@
+---
+globs: **/*.java
+---
+- Backward-compatible by default; additive changes preferred
+- Use consumer-driven contracts; gate breaking changes
+- Support N and N-1 API versions; publish deprecations early
+- Provide migration guides and examples; track adoption
+- Avoid reusing fields for new meanings; introduce new fields
+- Maintain stable error models and codes; document changes

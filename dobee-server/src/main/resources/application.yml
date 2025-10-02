@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: server
+  profiles:
+    active: dev
+  jackson:
+    time-zone: UTC
+    locale: en_US
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+    env:
+      show-values: never
+    configprops:
+      show-values: when_authorized
+  info:
+    env:
+      enabled: false
+
+app:
+  featureFlags:
+    newAwesomeFeature: false
+  api:
+    baseUrl: ${APP_API_BASE_URL:http://localhost:8080}
+  security:
+    jwt:
+      issuer: dobee
+      audience: dobee-clients
+      secret: change-me-very-long-secret
+    encryption:
+      keyId: local
+      key: this-is-a-random-secret
+
+logging:
+  level:
+    root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSX} %-5level %logger - %msg%n"
+
+

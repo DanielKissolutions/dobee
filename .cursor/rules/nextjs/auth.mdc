@@ -1,0 +1,13 @@
+---
+globs: app/**/*
+description: Authentication and authorization in Next.js
+---
+- Standardize on Auth.js; install next-auth@beta. Require AUTH_SECRET (npx auth secret).
+- Create auth.ts at project root; export { handlers, signIn, signOut, auth } = NextAuth({ providers: [] }).
+- Add /app/api/auth/[...nextauth]/route.ts exporting { GET, POST } = handlers.
+- Export auth as middleware in middleware.ts to keep session alive.
+- Fetch session server-side with auth()/getServerSession; never expose tokens or secrets.
+- Use secure, HttpOnly cookies; short TTL; store only opaque userId/roles.
+- Gate access with middleware and server-side RBAC/ABAC checks.
+- Rotate provider credentials; allowlist callbacks; enable CSRF for credentials flow.
+- Audit sensitive actions; log userId, action, target, correlationId.

@@ -1,0 +1,15 @@
+---
+globs: **/*.java
+---
+- Set timeouts on all I/O (HTTP, DB, messaging); never rely on defaults
+- Retries: limited attempts, exponential backoff with jitter; only for safe ops
+- Circuit breakers for remote deps (e.g., Resilience4j); fast-fail when open
+- Bulkheads: isolate via thread pools/semaphores; cap concurrency per dep
+- Rate limiters for shared resources; shed load when overloaded
+- Idempotent consumers: dedupe with keys; outbox/inbox tables for exactly-once
+- Dead-letter queues for poison messages; alert and triage
+- Fallbacks only when semantics allow; degrade gracefully, not silently
+- Propagate cancellation; honor deadlines and context timeouts
+- Separate read/write pools; tune connection/timeouts per environment
+- Observability: tag retries, breaker states, queue DLQs; structured logs
+- Chaos/latency injection in non-prod; prove policies under failure

@@ -1,0 +1,20 @@
+---
+globs: **/*.java
+---
+Based on [KIS Spring Security Boilerplate.pdf](mdc:.cursor/rules/java-springboot/documents/KIS Spring Security Boilerplate.pdf).
+
+- APIs stateless; use JWT (no server sessions)
+- Define `SecurityFilterChain`; disable CSRF for token APIs
+- Enforce least privilege with `@PreAuthorize`/`@PostAuthorize`
+- BCrypt `PasswordEncoder` for hashing
+- Strict CORS: explicit origins/methods/headers
+- Bearer token filter once per request; set `SecurityContext`
+- Use `AuthenticationManager` + `UserDetailsService`
+- 401 for unauthenticated; 403 for forbidden (handlers)
+- Don’t reveal user existence; generic auth errors
+- Never log tokens/passwords; sanitize logs
+- Whitelist `/actuator/health`, docs; secure others by default
+- JWT: validate signature, `exp`, `iat`, `aud`; rotate keys
+- Secrets from env/secret manager; never commit
+- Tests: `@WithMockUser` (unit) and integration coverage
+ - Prefer CSP and modern headers; avoid deprecated `X-XSS-Protection`

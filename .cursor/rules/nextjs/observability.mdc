@@ -1,0 +1,9 @@
+---
+globs: app/**/*,lib/**/*,instrumentation.ts
+description: Observability and telemetry
+---
+- Use instrumentation.ts with OpenTelemetry; trace handlers, server actions, DB calls.
+- Structured logs (pino-like); include correlation/request IDs via middleware.
+- Emit metrics for latency, error rate, cache hits; define SLIs/SLOs.
+- Add Server-Timing headers; integrate RUM for key user journeys.
+- Centralize logging and tracing exports; do not log secrets/PII.

@@ -1,0 +1,9 @@
+---
+globs: app/**/*,middleware.ts
+description: Security hardening for Next.js
+---
+- Set strict CSP with nonce/hash; deny inline scripts; use next/headers.
+- Send HSTS, X-Frame-Options DENY, Referrer-Policy no-referrer, X-Content-Type-Options.
+- Secure, HttpOnly, sameSite=lax cookies; short TTLs; rotate secrets.
+- Sanitize user content; use next/image; safe downloads with Content-Disposition.
+- SSRF protections: allowlist hosts, timeouts, size limits on server fetch.

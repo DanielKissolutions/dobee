@@ -1,0 +1,11 @@
+---
+globs: app/**/*,components/**/*,lib/**/*,*.tsx
+description: Next.js shadcn/ui usage
+---
+- Standardize on shadcn/ui primitives from components/ui; avoid other UI kits.
+- Default to Server Components; add "use client" only when needed.
+- Compose styles with cn() and variants (class-variance-authority).
+- Co-locate feature wrappers in components/ui; don't modify vendored base.
+- Tokens in tailwind.config and CSS variables; dark mode via class strategy.
+- Keep forms accessible; use Radix-based components; test with Axe.
+- Prefer next/image, next/font; avoid global CSS except design tokens.

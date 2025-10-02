@@ -1,0 +1,11 @@
+---
+globs: **/*.java
+---
+- Never swallow exceptions; catch only to add context or translate
+- Map errors to RFC 7807 Problem Details; consistent shape across APIs
+- No stacktraces to clients; include correlation ID for support
+- Actionable messages: what failed, why, how to fix (user-safe)
+- Centralize with `@ControllerAdvice`; log once at boundary with level
+- Distinguish 4xx vs 5xx; avoid generic 500 when validation/auth applies
+- Preserve cause chains; include error codes for classification
+- Redact PII/secrets in logs; sanitize external error text

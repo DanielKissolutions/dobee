@@ -1,0 +1,16 @@
+package com.dobee.server.web;
+
+public enum ErrorCode {
+    VALIDATION_ERROR,
+    AUTHENTICATION_FAILED,
+    FORBIDDEN,
+    METHOD_NOT_ALLOWED,
+    RESOURCE_NOT_FOUND,
+    CONFLICT,
+    PRECONDITION_FAILED,
+    UNSUPPORTED_MEDIA_TYPE,
+    RATE_LIMITED,
+    INTERNAL_ERROR
+}
+
+

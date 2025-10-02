@@ -1,0 +1,12 @@
+---
+globs: **/*.java
+---
+- Test pyramid: unit > component > integration; keep unit tests fast
+- Use Testcontainers for DB/broker; hermetic integration tests
+- Deterministic seeds and fixed clocks; avoid time flakiness
+- Contract tests (consumer-driven) for APIs/streams; backward compat gate
+- Security tests: authZ on endpoints/services; privilege boundaries
+ - Include `spring-security-test` for `@WithMockUser` and security test utilities
+- Coverage is directional, not a goal; focus on critical paths
+- Parallelizable tests; isolate state; avoid order dependence
+- CI must run tests reproducibly; flaky tests quarantined then fixed

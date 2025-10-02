@@ -1,0 +1,11 @@
+---
+globs: **/*.java
+---
+- Avoid shared mutable state; prefer immutability and confinement
+- Use `CompletableFuture`/virtual threads judiciously; propagate timeouts
+- Guard critical sections with fine-grained locks; avoid coarse locking
+- Prefer lock-free structures (e.g., `ConcurrentHashMap`) when safe
+- Never block event-loop/non-blocking threads; offload to worker pools
+- Use `Executor` sizing per workload; monitor and tune
+- Use atomics for counters; avoid `synchronized` on hot paths
+- Thread-safe lazy init (holder idiom); beware double-checked locking

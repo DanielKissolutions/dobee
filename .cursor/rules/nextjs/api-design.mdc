@@ -1,0 +1,9 @@
+---
+globs: app/api/**/*
+description: API design for Next.js route handlers
+---
+- Define zod schemas for input/output; return problem+json errors.
+- Use idempotency keys for mutations; enforce method safety.
+- Rate limit and authenticate in middleware/handlers; log correlation IDs.
+- Stable JSON shapes; version via path or content negotiation.
+- Timeouts, size limits, and SSRF allowlists on server fetch.

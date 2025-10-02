@@ -1,0 +1,25 @@
+---
+globs: **/*.java
+---
+Follow [Java Formatting and Standards.pdf](mdc:.cursor/rules/java-springboot/documents/Java Formatting and Standards.pdf).
+
+- Indent 4 spaces; never tabs
+- Max line length 120; wrap at operators
+- K&R braces; `else/catch` on same line
+- One public top-level class per file; filename matches class
+- Import order: `java.*`, `javax.*` → third‑party → project; no wildcards
+- Static imports before others; only for tests/common utilities
+- One statement per line; one declaration per line
+- Space after commas/colons/semicolons; around binary operators
+- No trailing whitespace; file ends with a newline
+- Annotations on their own line above declarations; order: `@Override`, others, custom
+- Modifiers order: visibility → static → final → others
+- Fields order: constants → fields → constructors → factories → methods
+- Methods order: public → protected → package → private; group related methods
+- Javadoc for public APIs; sentence case; include `@param`, `@return`, `@throws`
+- Prefer `final` for fields/params/locals when not reassigned
+- Use `String.format` over concatenation in loops
+- Logging: parameterized messages; avoid string concatenation; include context keys
+- Switch: default last; exhaustive when possible
+- Lambdas: omit parens for single param; prefer method references when clearer
+- Single blank line between members; avoid trailing blank lines

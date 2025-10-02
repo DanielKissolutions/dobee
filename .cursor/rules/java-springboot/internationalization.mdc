@@ -1,0 +1,10 @@
+---
+globs: **/*.java
+---
+- Use UTC for storage and logic; convert to locale at presentation
+- Locale-aware formatting; never hardcode locale-dependent formats
+- Keep i18n keys in resources; avoid literals in domain logic
+- Accept/propagate `Accept-Language`; default sensibly
+- Timezone-safe APIs; always store timezone/offset when needed
+- Test with multiple locales/timezones; deterministic clocks
+ - Prefer setting serialization timezone via `spring.jackson.time-zone: UTC`; avoid relying on `AcceptHeaderLocaleResolver` timezone APIs
