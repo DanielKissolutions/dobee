@@ -115,7 +115,7 @@ spring.datasource.password=dobee123
 ### Production Mode
 
 ```bash
-java -jar target/server-0.0.1-SNAPSHOT.jar
+java -jar target/server-0.1.0.jar
 ```
 
 ### Default Port
