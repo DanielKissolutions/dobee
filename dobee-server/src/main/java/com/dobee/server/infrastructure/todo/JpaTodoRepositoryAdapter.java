@@ -44,12 +44,28 @@ public class JpaTodoRepositoryAdapter implements TodoRepository {
         e.setOwnerId(t.getOwnerId());
         e.setTitle(t.getTitle());
         e.setCompleted(t.isCompleted());
+        e.setScheduledDate(t.getScheduledDate());
+        e.setEstimatedMinutes(t.getEstimatedMinutes());
+        e.setPriority(t.getPriority());
         e.setVersion(t.getVersion());
+        e.setCreatedAt(t.getCreatedAt());
+        e.setUpdatedAt(t.getUpdatedAt());
         return e;
     }
 
     private Todo toDomain(TodoEntity e) {
-        return new Todo(e.getId(), e.getOwnerId(), e.getTitle(), e.isCompleted(), e.getVersion());
+        return new Todo(
+            e.getId(),
+            e.getOwnerId(),
+            e.getTitle(),
+            e.isCompleted(),
+            e.getScheduledDate(),
+            e.getEstimatedMinutes(),
+            e.getPriority(),
+            e.getVersion(),
+            e.getCreatedAt(),
+            e.getUpdatedAt()
+        );
     }
 }
 
